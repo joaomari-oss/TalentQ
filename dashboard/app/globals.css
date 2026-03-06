@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617;
+  --foreground: #e2e8f0;
+  --surface: #0f172a;
+  --surface-soft: rgba(15, 23, 42, 0.35);
+  --border: rgba(226, 232, 240, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+}
+
+.tq-page-bg {
+  background-image: radial-gradient(circle at top, #0f172a 0%, #020617 68%);
+}
+
+@keyframes tq-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes tq-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tq-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tq-enter {
+  animation: tq-fade-up 0.45s ease-out both;
+}
+
+.tq-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.tq-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.tq-toast-in {
+  animation: tq-toast-in 0.2s ease-out both;
+}
